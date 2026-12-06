@@ -11,14 +11,14 @@ Requirements: Python 3.10+ and the packages in `requirements.txt`:
 pip install -r requirements.txt
 ```
 
-Open cmd **in the `Day04` folder** and run the main program, `main.py`:
+Open cmd **in the `Day04-06` folder** and run the main program, `app.py`:
 
 ```
-python main.py                       # build outputs if missing, then start the web page
-python main.py --rebuild             # recompute all preprocessing and plots first
-python main.py --build-only          # only compute the outputs, do not start the server
-python main.py --port 8000           # use another port (default 5000)
-python main.py --data-dir C:\other\data   # another data folder (default ..\sample_data1)
+python app.py                       # build outputs if missing, then start the web page
+python app.py --rebuild             # recompute all preprocessing and plots first
+python app.py --build-only          # only compute the outputs, do not start the server
+python app.py --port 8000           # use another port (default 5000)
+python app.py --data-dir C:\other\data   # another data folder (default ..\sample_data1)
 python -m unittest discover -s tests -t .  # run the tests (see tests\TESTS.md)
 ```
 
@@ -35,24 +35,24 @@ What happens:
    explaining it and the preprocessing stages it is used in.
 
 Code:
-- `main.py`: the main program, the file you run
+- `app.py`: the main program, the file you run
 - `html_pupil_preproc_flask/`
   - `preprocessing.py`, `plotting.py`, `report.py`: copied from Day03 (business logic)
   - `build.py`: runs the pipeline for every data folder and saves the outputs
-  - `app.py`, `templates/index.html`: the Flask web page
+  - `app.py` (the Flask routes, not the file you run), `templates/index.html`: the Flask web page
   - `param_help.py`: the parameter tooltip texts (edit here to change a hint)
 - `tests/`: unit tests, described in `tests/TESTS.md`
 
 
 ## Data: sample_data1
 
-Day04 uses the same shared data folder as Day03, `sample_data1` at the repository root.
+Day04-06 uses the same shared data folder as Day03, `sample_data1` at the repository root.
 The input files are in git; the outputs the programs generate are not (see `.gitignore`).
 
 ```
 <repo>\
 ├── Day03\
-├── Day04\
+├── Day04-06\
 └── sample_data1\
     ├── 01_trials\          s_08_.parquet, s_10_.parquet, s_30_.parquet
     ├── 01_blinks\          (same s_<subject>_.parquet files in every folder)
@@ -77,9 +77,9 @@ Each folder holds one Parquet file per subject, named `s_<subject>_.parquet`.
 If a `01_` file is missing, the program prints a warning and skips what depends on it. The
 `_Screenshot ….png` files in some folders are documentation only.
 
-Day04 writes its outputs to `html_pupil_preproc_flask\` inside each
+Day04-06 writes its outputs to `html_pupil_preproc_flask\` inside each
 `02_` folder; Day03 writes to `vis_html_of_pupil_signal_preprocessing\`, so the two never clash.
-After changing the data, run `python main.py --rebuild`, because otherwise the saved outputs are reused.
+After changing the data, run `python app.py --rebuild`, because otherwise the saved outputs are reused.
 
 **Windows path length:** the longest output path is currently 258 characters, just under the
 260 limit. If the repository is moved to a deeper folder, saving fails with

@@ -1,6 +1,6 @@
 # Tests
 
-Run from the `Day04` folder:
+Run from the `Day04-06` folder:
 
 ```
 python -m unittest discover -s tests -t .

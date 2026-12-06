@@ -1,6 +1,6 @@
 """Tests for the Flask page, on a tiny synthetic manifest (no real data needed).
 
-Run from Day04: python -m unittest discover -s tests -t .
+Run from Day04-06: python -m unittest discover -s tests -t .
 """
 
 import json

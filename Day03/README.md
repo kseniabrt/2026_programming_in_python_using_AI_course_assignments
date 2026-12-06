@@ -35,13 +35,13 @@ Code: `vis_html_of_pupil_signal_preprocessing/`
 
 ## Data: sample_data1
 
-The data lives in one shared folder at the repository root, used by both Day03 and Day04.
+The data lives in one shared folder at the repository root, used by both Day03 and Day04-06.
 The input files are in git; the outputs the programs generate are not (see `.gitignore`).
 
 ```
 <repo>\
 ├── Day03\
-├── Day04\
+├── Day04-06\
 └── sample_data1\
     ├── 01_trials\          s_08_.parquet, s_10_.parquet, s_30_.parquet
     ├── 01_blinks\          (same s_<subject>_.parquet files in every folder)
@@ -68,7 +68,7 @@ example, without `01_blinks` no blinks are removed, and without `01_behavior` th
 listed last). The `_Screenshot ….png` files in some folders are documentation only.
 
 The program adds its outputs inside each `02_` folder, in `vis_html_of_pupil_signal_preprocessing\`
-(Day04 uses `html_pupil_preproc_flask\`, so the two never clash):
+(Day04-06 uses `html_pupil_preproc_flask\`, so the two never clash):
 `report.html`, `plots\`, `stages\` (each stage as Parquet), `subject_summary.csv`,
 `trial_metrics.csv`, `stage_index.csv`.
 

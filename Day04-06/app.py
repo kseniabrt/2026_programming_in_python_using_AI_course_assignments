@@ -1,11 +1,11 @@
 """Main program: pupil preprocessing report as a Flask web page.
 
-Run from cmd, inside the Day04 folder:
+Run from cmd, inside the Day04-06 folder:
 
-    python main.py                 # build outputs if missing, then start the web page
-    python main.py --rebuild       # recompute all preprocessing and plots first
-    python main.py --port 8000     # use another port
-    python main.py --build-only    # only compute the outputs, do not start the server
+    python app.py                 # build outputs if missing, then start the web page
+    python app.py --rebuild       # recompute all preprocessing and plots first
+    python app.py --port 8000     # use another port
+    python app.py --build-only    # only compute the outputs, do not start the server
 
 Then open http://127.0.0.1:5000 in a browser (stop the server with Ctrl+C).
 
@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit(
             f"Port {args.port} is already in use, probably by an older server that is "
             f"still running.\nStop it (Ctrl+C in its window) or choose another port, "
-            f"e.g. python main.py --port {args.port + 1}")
+            f"e.g. python app.py --port {args.port + 1}")
 
     print("Step 1/2: preprocessing")
     build_all(args.data_dir, rebuild=args.rebuild)
