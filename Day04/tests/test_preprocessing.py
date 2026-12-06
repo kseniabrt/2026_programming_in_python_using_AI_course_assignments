@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from html_of_pupil_preproc_flask.preprocessing import (
+from html_pupil_preproc_flask.preprocessing import (
     PreprocessingParams,
     block_of_trial,
     event_mask,

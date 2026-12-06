@@ -27,7 +27,7 @@ Then open http://127.0.0.1:5000 in a browser; stop the server with Ctrl+C.
 What happens:
 1. **Preprocessing** (first run about 25 s; later runs reuse the saved outputs): for every
    `02_*` folder, the Day03 pipeline runs and saves its outputs to
-   `sample_data1\<02_folder>\html_of_pupil_preproc_flask\`
+   `sample_data1\<02_folder>\html_pupil_preproc_flask\`
    (plots, stage tables, summaries, a static `report.html` and `manifest.json` for the web page).
 2. **Web page**: choose the dataset, the subjects (rows, including the "All subjects" row) and
    the preprocessing stages (columns), then press Apply. The summary and parameter tables
@@ -35,7 +35,7 @@ What happens:
 
 Code:
 - `main.py`: the main program, the file you run
-- `html_of_pupil_preproc_flask/`
+- `html_pupil_preproc_flask/`
   - `preprocessing.py`, `plotting.py`, `report.py`: copied from Day03 (business logic)
   - `build.py`: runs the pipeline for every data folder and saves the outputs
   - `app.py`, `templates/index.html`: the Flask web page
@@ -75,7 +75,7 @@ Each folder holds one Parquet file per subject, named `s_<subject>_.parquet`.
 If a `01_` file is missing, the program prints a warning and skips what depends on it. The
 `_Screenshot ….png` files in some folders are documentation only.
 
-Day04 writes its outputs to `html_of_pupil_preproc_flask\` inside each
+Day04 writes its outputs to `html_pupil_preproc_flask\` inside each
 `02_` folder; Day03 writes to `vis_html_of_pupil_signal_preprocessing\`, so the two never clash.
 After changing the data, run `python main.py --rebuild`, because otherwise the saved outputs are reused.
 

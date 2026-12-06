@@ -12,7 +12,7 @@ Then open http://127.0.0.1:5000 in a browser (stop the server with Ctrl+C).
 Steps:
 1. For every sample_data1/02_* folder, run the Day03 preprocessing pipeline and save
    plots, stage tables, summaries and a static report.html into
-   <02_folder>/html_of_pupil_preproc_flask/
+   <02_folder>/html_pupil_preproc_flask/
    (skipped when those outputs already exist, unless --rebuild).
 2. Start the Flask web page, where you choose the dataset, the subjects and
    the preprocessing stages to show.
@@ -24,8 +24,8 @@ import argparse
 import socket
 from pathlib import Path
 
-from html_of_pupil_preproc_flask.app import create_app
-from html_of_pupil_preproc_flask.build import build_all
+from html_pupil_preproc_flask.app import create_app
+from html_pupil_preproc_flask.build import build_all
 
 # Shared data folder at the repository root: <repo>/sample_data1
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "sample_data1"
