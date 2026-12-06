@@ -68,7 +68,7 @@ example, without `01_blinks` no blinks are removed, and without `01_behavior` th
 listed last). The `_Screenshot ….png` files in some folders are documentation only.
 
 The program adds its outputs inside each `02_` folder, in `vis_html_of_pupil_signal_preprocessing\`
-(Day04 uses `vis_html_of_pupil_signal_preprocessing_with_flask\`, so the two never clash):
+(Day04 uses `html_of_pupil_preproc_flask\`, so the two never clash):
 `report.html`, `plots\`, `stages\` (each stage as Parquet), `subject_summary.csv`,
 `trial_metrics.csv`, `stage_index.csv`.
 

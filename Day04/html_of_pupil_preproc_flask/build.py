@@ -2,7 +2,7 @@
 
 Adapted from Day03's ``vis_html_of_pupil_signal_preprocessing/__main__.py``:
 same pipeline, plots and static ``report.html``, written to the
-``vis_html_of_pupil_signal_preprocessing_with_flask`` output folder. In
+``html_of_pupil_preproc_flask`` output folder. In
 addition, a ``manifest.json`` describes the finished report (stages, subject
 order, plot files, summary) so the web page can show it without re-running
 the pipeline.
@@ -22,7 +22,7 @@ from .plotting import plot_stage, plot_stage_all_subjects
 from .preprocessing import PreprocessingParams, PipelineResult, run_pipeline
 from .report import _generic_description, _subject_note, build_report
 
-OUTPUT_FOLDER_NAME = "vis_html_of_pupil_signal_preprocessing_with_flask"
+OUTPUT_FOLDER_NAME = "html_of_pupil_preproc_flask"
 MANIFEST_NAME = "manifest.json"
 SUBJECT_FILE = re.compile(r"^s_(?P<subject>.+?)_\.parquet$")
 SEGMENT_FOLDER = re.compile(r"^02_.*_(?P<event>[a-z]+)_\d+_\d+ms$")

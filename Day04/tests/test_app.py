@@ -9,8 +9,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vis_html_of_pupil_signal_preprocessing_with_flask.app import create_app, selected
-from vis_html_of_pupil_signal_preprocessing_with_flask.build import OUTPUT_FOLDER_NAME
+from html_of_pupil_preproc_flask.app import create_app, selected
+from html_of_pupil_preproc_flask.build import OUTPUT_FOLDER_NAME
 
 DATASET = "02_pupil_timecourse_startmask_1000_2966ms"
 STAGES = [
