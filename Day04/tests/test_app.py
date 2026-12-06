@@ -11,6 +11,8 @@ from pathlib import Path
 
 from html_pupil_preproc_flask.app import create_app, selected
 from html_pupil_preproc_flask.build import OUTPUT_FOLDER_NAME
+from html_pupil_preproc_flask.param_help import PARAM_HELP, param_rows
+from html_pupil_preproc_flask.preprocessing import PreprocessingParams
 
 DATASET = "02_pupil_timecourse_startmask_1000_2966ms"
 STAGES = [
@@ -37,7 +39,7 @@ def write_fake_dataset(data_dir: Path) -> None:
         "summary_columns": ["subject", "accuracy_pct"],
         "summary": [{"subject": "10", "accuracy_pct": 90.2},
                     {"subject": "08", "accuracy_pct": 57.8}],
-        "params": [["edge_trim_ms", "250.0"]],
+        "params": [["edge_trim_ms", "250.0"], ["new_param", "1"]],
     }
     (out / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
@@ -51,6 +53,18 @@ class TestSelected(unittest.TestCase):
 
     def test_applied_with_nothing_selected(self):
         self.assertEqual(selected([], ["a", "b"], applied=True), [])
+
+
+class TestParamHelp(unittest.TestCase):
+    def test_every_pipeline_parameter_has_help(self):
+        names = set(PreprocessingParams.__dataclass_fields__)
+        self.assertEqual(names, set(PARAM_HELP))
+
+    def test_rows_name_linked_stages(self):
+        stages = [{"number": 7, "title": "Edges trimmed"}, {"number": 9, "title": "Trial exclusion"}]
+        row = param_rows([["edge_trim_ms", "250.0"]], stages)[0]
+        self.assertEqual(row["value"], "250.0")
+        self.assertEqual([s["title"] for s in row["stages"]], ["Edges trimmed", "Trial exclusion"])
 
 
 class TestApp(unittest.TestCase):
@@ -69,6 +83,17 @@ class TestApp(unittest.TestCase):
             self.assertIn(f"/plots/{DATASET}/{img}", page)
         self.assertIn("Per-subject summary", page)
         self.assertIn("Parameters", page)
+
+    def test_parameter_tooltip_text_and_stages(self):
+        page = self.client.get("/").get_data(as_text=True)
+        self.assertIn('class="param-name"', page)
+        self.assertIn('id="tip-edge_trim_ms" role="tooltip"', page)
+        self.assertIn(PARAM_HELP["edge_trim_ms"][0], page)
+        # edge_trim_ms links to stages 7 and 9; only stages in the manifest are named.
+        self.assertNotIn("Used in stage 7", page)
+        # A parameter without help text is shown plainly, without a tooltip.
+        self.assertIn("<td>new_param</td>", page)
+        self.assertNotIn("tip-new_param", page)
 
     def test_filter_subjects_and_stages(self):
         page = self.client.get(

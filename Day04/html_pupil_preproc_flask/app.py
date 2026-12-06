@@ -2,7 +2,8 @@
 
 The page shows the same report as Day03's ``report.html`` (summary, parameters,
 stage table), plus a filter form to choose the dataset, the subjects (rows)
-and the preprocessing stages (columns) shown in the stage table.
+and the preprocessing stages (columns) shown in the stage table. Hovering over
+a parameter name shows a tooltip explaining it and the stages it is used in.
 
 Selections travel in the URL query string, so any view can be bookmarked:
 ``/?dataset=<folder>&subject=all&subject=10&stage=01_raw&applied=1``
@@ -16,6 +17,7 @@ from pathlib import Path
 from flask import Flask, abort, render_template, request, send_from_directory
 
 from .build import find_segment_folders, manifest_path, output_dir
+from .param_help import param_rows
 from .report import CSS
 
 ALL_SUBJECTS = "all"  # id of the aggregate "All subjects" row
@@ -77,6 +79,7 @@ def create_app(data_dir: Path) -> Flask:
             rows=[s for s in subject_options if s["id"] in subject_ids],
             stages=[s for s in ds["stages"] if s["slug"] in stage_slugs],
             stage_slugs=stage_slugs,
+            param_rows=param_rows(ds["params"], ds["stages"]),
         )
 
     @app.get("/plots/<dataset>/<path:filename>")

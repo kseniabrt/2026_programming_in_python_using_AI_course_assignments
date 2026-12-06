@@ -31,7 +31,8 @@ What happens:
    (plots, stage tables, summaries, a static `report.html` and `manifest.json` for the web page).
 2. **Web page**: choose the dataset, the subjects (rows, including the "All subjects" row) and
    the preprocessing stages (columns), then press Apply. The summary and parameter tables
-   stay on the page.
+   stay on the page. Hover over a parameter name (or Tab to it) to see a short tooltip
+   explaining it and the preprocessing stages it is used in.
 
 Code:
 - `main.py`: the main program, the file you run
@@ -39,6 +40,7 @@ Code:
   - `preprocessing.py`, `plotting.py`, `report.py`: copied from Day03 (business logic)
   - `build.py`: runs the pipeline for every data folder and saves the outputs
   - `app.py`, `templates/index.html`: the Flask web page
+  - `param_help.py`: the parameter tooltip texts (edit here to change a hint)
 - `tests/`: unit tests, described in `tests/TESTS.md`
 
 

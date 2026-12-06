@@ -7,7 +7,7 @@ python -m unittest discover -s tests -t .
 ```
 
 The tests need no real data: they build small synthetic signals and a fake dataset in a
-temporary folder. 24 tests in two files.
+temporary folder. 27 tests in two files.
 
 ## test_preprocessing.py: preprocessing steps (15 tests, copied from Day03)
 
@@ -29,14 +29,17 @@ temporary folder. 24 tests in two files.
 | `test_event_mask_catches_event_outside_window_via_padding` | An event that ends just before the segment still removes samples when its padding reaches into the segment. |
 | `test_event_mask_without_events_or_onset` | Missing event tables or unknown trial onsets remove nothing. |
 
-## test_app.py: Flask web page (9 tests)
+## test_app.py: Flask web page (12 tests)
 
 | Test | Checks that |
 | --- | --- |
 | `test_first_visit_selects_everything` | On the first visit, all subjects and all stages are selected. |
 | `test_keeps_display_order_and_drops_unknown` | Selections keep the page order (accuracy order, stage order) and ignore unknown values. |
 | `test_applied_with_nothing_selected` | Pressing Apply with nothing ticked selects nothing (not everything). |
+| `test_every_pipeline_parameter_has_help` | Every parameter of `PreprocessingParams` has a tooltip text, and no text is left for a parameter that no longer exists. |
+| `test_rows_name_linked_stages` | A parameter's tooltip names the stages it is used in, by their titles. |
 | `test_default_page_shows_all_rows_and_stages` | The start page shows every row × stage plot, plus the summary and parameter tables. |
+| `test_parameter_tooltip_text_and_stages` | The page shows each parameter's tooltip, names only stages that exist in the dataset, and shows a parameter without help text plainly. |
 | `test_filter_subjects_and_stages` | Choosing one subject and one stage shows exactly that plot and no others. |
 | `test_aggregate_row_is_selectable` | The "All subjects" row can be chosen on its own. |
 | `test_empty_selection_shows_message` | With no subject selected, the page shows a "Nothing to show" message instead of an empty table. |
